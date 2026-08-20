@@ -1,0 +1,54 @@
+:root {
+  --navy: #13253f;
+  --ink: #152033;
+  --ink-soft: #2a3648;
+  --slate: #5b6b7c;
+  --muted: #6d7c8d;
+  --line: #d7dee7;
+  --surface: #f7f8fa;
+  --surface-soft: #eef2f6;
+  --accent: #8a6d3b;
+  --accent-soft: #f3ecdf;
+  --danger: #8f2f2f;
+  --shadow: 0 10px 28px rgba(19, 37, 63, 0.06);
+  --font-display: 'Libre Baskerville', 'Palatino Linotype', Palatino, serif;
+  --font-body: 'Source Sans 3', 'Segoe UI', Tahoma, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background:
+    linear-gradient(180deg, #e8edf3 0%, #f4f6f8 38%, #f7f8fa 100%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(19, 37, 63, 0.015) 0,
+      rgba(19, 37, 63, 0.015) 1px,
+      transparent 1px,
+      transparent 48px
+    );
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+textarea,
+input {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}
