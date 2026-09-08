@@ -1,0 +1,105 @@
+.shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+.masthead {
+  position: relative;
+  overflow: hidden;
+  padding: 2.25rem clamp(1.25rem, 4vw, 3rem) 2rem;
+  border-bottom: 1px solid var(--line);
+  background:
+    linear-gradient(135deg, rgba(15, 32, 55, 0.94), rgba(36, 54, 78, 0.88)),
+    radial-gradient(circle at 85% 20%, rgba(196, 168, 114, 0.22), transparent 40%),
+    linear-gradient(180deg, #152338, #1d3048);
+  color: #edf2f7;
+  animation: mast-in 0.6s ease both;
+}
+
+.brand-block {
+  position: relative;
+  z-index: 1;
+  max-width: 42rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.55rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.72rem;
+  color: #c4a872;
+  font-weight: 600;
+}
+
+h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.lede {
+  margin: 0.85rem 0 0;
+  max-width: 36rem;
+  color: #c5d0de;
+  line-height: 1.55;
+  font-size: 1.02rem;
+}
+
+.masthead-mark {
+  position: absolute;
+  inset: auto -4rem -6rem auto;
+  width: 18rem;
+  height: 18rem;
+  border: 1px solid rgba(196, 168, 114, 0.28);
+  border-radius: 50%;
+  transform: rotate(12deg);
+  pointer-events: none;
+}
+
+.masthead-mark::before {
+  content: '';
+  position: absolute;
+  inset: 1.4rem;
+  border: 1px solid rgba(237, 242, 247, 0.12);
+  border-radius: 50%;
+}
+
+main {
+  width: min(1180px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 1.5rem 0 2.5rem;
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  width: min(1180px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 0 0 1.5rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+  border-top: 1px solid transparent;
+}
+
+@keyframes mast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .masthead {
+    padding-top: 1.6rem;
+  }
+}
