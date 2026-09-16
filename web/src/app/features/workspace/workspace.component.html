@@ -1,0 +1,142 @@
+<section class="workspace">
+  <aside class="matters" aria-label="Matters">
+    <header class="panel-head">
+      <h2>Matters</h2>
+      <button type="button" class="ghost" (click)="loadMatters()" [disabled]="mattersState === 'loading'">
+        Refresh
+      </button>
+    </header>
+
+    @if (mattersState === 'loading') {
+      <p class="state">Loading dockets…</p>
+    } @else if (mattersState === 'error') {
+      <p class="state error">{{ mattersError }}</p>
+    } @else if (matters.length === 0) {
+      <p class="state">No matters ingested yet.</p>
+    } @else {
+      <ul>
+        @for (matter of matters; track matter.matterId) {
+          <li>
+            <button
+              type="button"
+              class="matter-item"
+              [class.active]="matter.matterId === selectedMatterId"
+              (click)="selectMatter(matter.matterId)">
+              <span class="name">{{ matter.displayName }}</span>
+              <span class="meta">{{ matter.sectionCount }} sections</span>
+              <span class="id">{{ matter.matterId }}</span>
+            </button>
+          </li>
+        }
+      </ul>
+    }
+  </aside>
+
+  <div class="main-column">
+    <section class="panel search-panel" aria-label="Section search">
+      <header class="panel-head">
+        <div>
+          <h2>Section search</h2>
+          <p>Retrieve ranked passages for the selected matter.</p>
+        </div>
+      </header>
+
+      <label class="field">
+        <span>Query</span>
+        <textarea
+          rows="3"
+          [(ngModel)]="searchQuery"
+          [disabled]="!selectedMatterId || searchState === 'loading'"
+          placeholder="Describe the issue or clause language to retrieve"></textarea>
+      </label>
+
+      <div class="actions">
+        <button
+          type="button"
+          class="primary"
+          (click)="runSearch()"
+          [disabled]="!selectedMatterId || !searchQuery.trim() || searchState === 'loading'">
+          {{ searchState === 'loading' ? 'Searching…' : 'Search record' }}
+        </button>
+      </div>
+
+      @if (searchState === 'error') {
+        <p class="state error">{{ searchError }}</p>
+      } @else if (searchState === 'ready' && searchHits.length === 0) {
+        <p class="state">No matching sections.</p>
+      } @else if (searchHits.length > 0) {
+        <ol class="hits">
+          @for (hit of searchHits; track hit.sectionId) {
+            <li>
+              <div class="hit-top">
+                <strong>{{ hit.title }}</strong>
+                <span class="score">{{ scorePercent(hit.score) }}</span>
+              </div>
+              <p>{{ hit.excerpt }}</p>
+              <span class="source">{{ hit.sourceDocument }} · § order {{ hit.ordinal }}</span>
+            </li>
+          }
+        </ol>
+      }
+    </section>
+
+    <section class="panel report-panel" aria-label="Demand letter report">
+      <header class="panel-head">
+        <div>
+          <h2>Demand letter draft</h2>
+          <p>Generate a structured report with section citations.</p>
+        </div>
+      </header>
+
+      <label class="field">
+        <span>Claim summary</span>
+        <textarea
+          rows="4"
+          [(ngModel)]="claimSummary"
+          [disabled]="!selectedMatterId || reportState === 'loading'"
+          placeholder="Summarize the claim for the demand letter"></textarea>
+      </label>
+
+      <div class="actions">
+        <button
+          type="button"
+          class="primary"
+          (click)="generateReport()"
+          [disabled]="!selectedMatterId || !claimSummary.trim() || reportState === 'loading'">
+          {{ reportState === 'loading' ? 'Drafting…' : 'Generate report' }}
+        </button>
+      </div>
+
+      @if (reportState === 'error') {
+        <p class="state error">{{ reportError }}</p>
+      } @else if (reportState === 'idle' && !report) {
+        <p class="state">Run a report to inspect citation-backed draft text.</p>
+      } @else if (report) {
+        <article class="report">
+          <header>
+            <h3>{{ report.title }}</h3>
+            <time [attr.datetime]="report.generatedAtUtc">
+              {{ report.generatedAtUtc | date: 'medium' }}
+            </time>
+          </header>
+          <pre>{{ report.body }}</pre>
+          <div class="citations">
+            <h4>Citations</h4>
+            <ul>
+              @for (citation of report.citations; track citation.sectionId) {
+                <li>
+                  <span class="marker">{{ citation.marker }}</span>
+                  <div>
+                    <strong>{{ citation.sectionTitle }}</strong>
+                    <p>“{{ citation.quote }}”</p>
+                    <span class="source">{{ citation.sourceDocument }} · {{ scorePercent(citation.relevanceScore) }}</span>
+                  </div>
+                </li>
+              }
+            </ul>
+          </div>
+        </article>
+      }
+    </section>
+  </div>
+</section>
